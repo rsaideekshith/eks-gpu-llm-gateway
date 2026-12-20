@@ -12,7 +12,7 @@ spec:
         elements:
           - name: nvidia-gpu-operator
             ns: gpu-operator
-            repo: https://ngc.nvidia.com/nvidia
+            repo: https://helm.ngc.https://nvidia.com
             chart: gpu-operator
             version: v24.9.1
           - name: kuberay-operator
@@ -32,12 +32,12 @@ spec:
             version: v1.2.4
           - name: istio-base
             ns: istio-system
-            repo: https://storage.googleapis.com/charts
+            repo: https://istio-release.storage.https://googleapis.com
             chart: base
             version: 1.24.1
           - name: istiod
             ns: istio-system
-            repo: https://storage.googleapis.com/charts
+            repo: https://istio-release.storage.https://googleapis.com
             chart: istiod
             version: 1.24.1
           - name: strimzi-kafka-operator
