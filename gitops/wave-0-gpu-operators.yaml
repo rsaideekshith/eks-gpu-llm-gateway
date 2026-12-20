@@ -12,7 +12,7 @@ spec:
         elements:
           - name: nvidia-gpu-operator
             ns: gpu-operator
-            repo: https://helm.ngc.https://nvidia.com
+            repo: https://helm.ngc.nvidia.com/nvidia
             chart: gpu-operator
             version: v24.9.1
           - name: kuberay-operator
@@ -27,17 +27,17 @@ spec:
             version: 2.16.1
           - name: envoy-ai-gateway
             ns: envoy-gateway-system
-            repo: oci://docker.io/envoyproxy
+            repo: docker.io/envoyproxy
             chart: gateway-helm
             version: 1.2.4
           - name: istio-base
             ns: istio-system
-            repo: https://istio-release.storage.https://googleapis.com
+            repo: https://istio-release.storage.googleapis.com/charts
             chart: base
             version: 1.24.1
           - name: istiod
             ns: istio-system
-            repo: https://istio-release.storage.https://googleapis.com
+            repo: https://istio-release.storage.googleapis.com/charts
             chart: istiod
             version: 1.24.1
           - name: strimzi-kafka-operator
