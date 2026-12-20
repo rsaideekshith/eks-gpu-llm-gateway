@@ -28,7 +28,7 @@ spec:
       containers:
         - name: producer
           image: python:3.12-slim
-          command: ["sh", "-c", "pip install -q fastapi uvicorn kafka-python-ng && python -c 'from fastapi import FastAPI; import uvicorn; app=FastAPI(); app.get(\"/health\")(lambda: {\"status\":\"ok\"}); uvicorn.run(app, host=\"0.0.0.0\", port=8000)'"]
+          command: ["sh", "-c", "pip install -q fastapi uvicorn kafka-python-ng && python -c 'import os, json, time; from fastapi import FastAPI; from kafka import KafkaProducer; import uvicorn; app=FastAPI(); app.get(\"/health\")(lambda: {\"status\":\"ok\"}); app.post(\"/publish/{n}\")(lambda n: (lambda p: ([p.send(\"orders-events\", {\"id\":i,\"ts\":time.time()}) for i in range(n)], p.flush(), {\"published\":n})[-1])(KafkaProducer(bootstrap_servers=\"my-cluster-kafka-bootstrap.kafka.svc:9092\", value_serializer=lambda v: json.dumps(v).encode()))); uvicorn.run(app, host=\"0.0.0.0\", port=8000)'"]
           ports:
             - containerPort: 8000
           resources:
@@ -60,7 +60,7 @@ spec:
       containers:
         - name: consumer
           image: python:3.12-slim
-          command: ["sh", "-c", "pip install -q kafka-python-ng && python -c 'import time; print(\"Async LLM Kafka worker active\"); time.sleep(3600)'"]
+          command: ["sh", "-c", "pip install -q kafka-python-ng && python -c 'import time; from kafka import KafkaConsumer; c=KafkaConsumer(\"orders-events\", bootstrap_servers=\"my-cluster-kafka-bootstrap.kafka.svc:9092\", group_id=\"llm-async-workers\", auto_offset_reset=\"earliest\"); [print(\"Consumed:\", m.value, flush=True) or time.sleep(0.5) for m in c]'"]
           resources:
             requests:
               cpu: "100m"
@@ -84,7 +84,7 @@ spec:
   triggers:
     - type: kafka
       metadata:
-        bootstrapServers: llm-events-cluster-kafka-bootstrap.kafka.svc:9092
+        bootstrapServers: my-cluster-kafka-bootstrap.kafka.svc:9092
         consumerGroup: llm-async-workers
-        topic: llm-inference-requests
+        topic: orders-events
         lagThreshold: "5"
