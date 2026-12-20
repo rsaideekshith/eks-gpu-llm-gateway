@@ -6,13 +6,11 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.comeks-gpu-llm-gateway.git
-eks-gpu-llm-gateway.giteks-gpu-llm-gateway.git
-
+    repoURL: https://github.com
     targetRevision: main
     path: gitops
   destination:
-    server: https://kubernetes.default.svc
+    server: https://default.svc
     namespace: argocd
   syncPolicy:
     automated:
