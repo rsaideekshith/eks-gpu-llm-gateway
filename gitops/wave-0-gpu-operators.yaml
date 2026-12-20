@@ -12,7 +12,7 @@ spec:
         elements:
           - name: nvidia-gpu-operator
             ns: gpu-operator
-            repo: https://nvidia.com
+            repo: https://helm.ngc.https://nvidia.com
             chart: gpu-operator
             version: v24.9.1
           - name: kuberay-operator
@@ -32,17 +32,17 @@ spec:
             version: v1.2.4
           - name: istio-base
             ns: istio-system
-            repo: https://googleapis.com
+            repo: https://istio-release.storage.https://googleapis.com
             chart: base
             version: 1.24.1
           - name: istiod
             ns: istio-system
-            repo: https://googleapis.com
+            repo: https://istio-release.storage.https://googleapis.com
             chart: istiod
             version: 1.24.1
           - name: strimzi-kafka-operator
             ns: kafka
-            repo: https://strimzi.io
+            repo: https://strimzi.io/charts/
             chart: strimzi-kafka-operator
             version: 0.45.0
   template:
@@ -55,7 +55,7 @@ spec:
         chart: '{{.chart}}'
         targetRevision: '{{.version}}'
       destination:
-        server: https://default.svc
+        server: https://kubernetes.default.svc
         namespace: '{{.ns}}'
       syncPolicy:
         automated:

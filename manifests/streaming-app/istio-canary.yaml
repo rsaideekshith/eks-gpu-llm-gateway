@@ -1,0 +1,26 @@
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: async-llm-producer-dr
+  namespace: mlops
+spec:
+  host: async-llm-producer
+  subsets:
+    - name: v1
+      labels:
+        app: async-llm-producer
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: async-llm-producer-vs
+  namespace: mlops
+spec:
+  hosts:
+    - async-llm-producer
+  http:
+    - route:
+        - destination:
+            host: async-llm-producer
+            subset: v1
+          weight: 100

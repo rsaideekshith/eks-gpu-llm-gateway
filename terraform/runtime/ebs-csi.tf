@@ -10,7 +10,7 @@ resource "aws_iam_role" "ebs_csi" {
       Condition = {
         StringEquals = {
           "${local.oidc_issuer_host}:sub" = "system:serviceaccount:kube-system:ebs-csi-controller-sa"
-          "${local.oidc_issuer_host}:aud" = "https://amazonaws.com"
+          "${local.oidc_issuer_host}:aud" = "sts.amazonaws.com"
         }
       }
     }]

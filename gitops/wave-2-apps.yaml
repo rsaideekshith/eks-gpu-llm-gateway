@@ -8,11 +8,12 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com
+    repoURL: https://github.comeks-gpu-llm-gateway.git
+
     targetRevision: main
     path: manifests/streaming-app
   destination:
-    server: https://default.svc
+    server: https://kubernetes.default.svc
     namespace: mlops
   syncPolicy:
     automated:
