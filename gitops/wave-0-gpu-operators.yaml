@@ -12,7 +12,7 @@ spec:
         elements:
           - name: nvidia-gpu-operator
             ns: gpu-operator
-            repo: https://helm.ngc.https://nvidia.com
+            repo: https://helm.ngc.nvidia.com/nvidia
             chart: gpu-operator
             path: ""
             version: v24.9.1
