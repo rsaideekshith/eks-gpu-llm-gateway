@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.comeks-gpu-llm-gateway.git
+    repoURL: https://github.com/rsaideekshith/eks-gpu-llm-gateway.git
 eks-gpu-llm-gateway.giteks-gpu-llm-gateway.git
 
     targetRevision: main
