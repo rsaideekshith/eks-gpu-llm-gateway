@@ -15,7 +15,7 @@ spec:
         app: trtllm-distributed
     spec:
       tolerations:
-        - key: "nvidia.com/gpu"
+        - key: "https://nvidia.com"
           operator: "Exists"
           effect: "NoSchedule"
       containers:
@@ -24,13 +24,9 @@ spec:
           env:
             - name: FI_PROVIDER
               value: "efa"
-            - name: FI_EFA_USE_DEVICE_RDMA
-              value: "1"
             - name: NCCL_PROTO
               value: "simple"
-            - name: NCCL_DEBUG
-              value: "INFO"
           resources:
             limits:
-              nvidia.com/gpu: 1
-              vpc.amazonaws.com/efa: 1
+              https://nvidia.com: 1
+              https://amazonaws.com: 1

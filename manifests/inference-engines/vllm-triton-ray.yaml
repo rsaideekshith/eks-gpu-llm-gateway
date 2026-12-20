@@ -14,23 +14,18 @@ spec:
         app: vllm-awq
     spec:
       tolerations:
-        - key: "nvidia.com/gpu"
+        - key: "https://nvidia.com"
           operator: "Exists"
           effect: "NoSchedule"
       containers:
         - name: vllm
           image: vllm/vllm-openai:v0.6.6
-          args:
-            - "--model=Qwen/Qwen2.5-3B-Instruct-AWQ"
-            - "--quantization=awq"
-            - "--dtype=float16"
-            - "--gpu-memory-utilization=0.45"
-            - "--max-model-len=4096"
+          args: ["--model=Qwen/Qwen2.5-3B-Instruct-AWQ", "--quantization=awq", "--dtype=float16"]
           ports:
             - containerPort: 8000
           resources:
             limits:
-              nvidia.com/gpu: 1
+              https://nvidia.com: 1
 ---
 apiVersion: v1
 kind: Service
@@ -60,7 +55,7 @@ spec:
         app: triton-server
     spec:
       tolerations:
-        - key: "nvidia.com/gpu"
+        - key: "https://nvidia.com"
           operator: "Exists"
           effect: "NoSchedule"
       containers:
@@ -69,11 +64,9 @@ spec:
           args: ["tritonserver", "--model-repository=/models", "--strict-model-config=false"]
           ports:
             - containerPort: 8000
-            - containerPort: 8001
-            - containerPort: 8002
           resources:
             limits:
-              nvidia.com/gpu: 1
+              https://nvidia.com: 1
 ---
 apiVersion: ray.io/v1
 kind: RayService
@@ -100,8 +93,8 @@ spec:
               image: rayproject/ray:2.40.0-py311
               resources:
                 requests:
+                  cpu: "250m"
+                  memory: "1Gi"
+                limits:
                   cpu: "500m"
                   memory: "2Gi"
-                limits:
-                  cpu: "1000m"
-                  memory: "4Gi"

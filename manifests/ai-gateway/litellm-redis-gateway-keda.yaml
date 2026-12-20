@@ -49,19 +49,14 @@ data:
       - model_name: unified-prod-llm
         litellm_params:
           model: openai/Qwen/Qwen2.5-3B-Instruct-AWQ
-          api_base: http://vllm-awq-svc.mlops.svc:8000/v1
+          api_base: http://mlops.svc
           api_key: "EMPTY"
-      - model_name: bedrock-fallback-llm
-        litellm_params:
-          model: bedrock/anthropic.claude-3-5-sonnet-20241022-v2:0
     litellm_settings:
       cache: true
       cache_params:
         type: redis
         host: redis-cache.mlops.svc
         port: 6379
-      rpm: 60
-      tpm: 50000
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -110,23 +105,3 @@ spec:
   ports:
     - port: 4000
       targetPort: 4000
----
-apiVersion: keda.sh/v1alpha1
-kind: ScaledObject
-metadata:
-  name: vllm-queue-depth-scaler
-  namespace: mlops
-spec:
-  scaleTargetRef:
-    name: vllm-quantized-3b-awq
-  pollingInterval: 15
-  cooldownPeriod: 60
-  minReplicaCount: 0
-  maxReplicaCount: 2
-  triggers:
-    - type: prometheus
-      metadata:
-        serverAddress: http://kube-prometheus-stack-prometheus.monitoring.svc:9090
-        metricName: vllm_num_requests_waiting
-        threshold: "5"
-        query: sum(vllm:num_requests_waiting{namespace="mlops"})
