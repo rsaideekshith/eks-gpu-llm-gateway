@@ -32,12 +32,12 @@ spec:
             version: 1.2.4
           - name: istio-base
             ns: istio-system
-            repo: https://istio-release.storage.googleapis.com/charts
+            repo: ghcr.io/istio/charts
             chart: base
             version: 1.24.1
           - name: istiod
             ns: istio-system
-            repo: https://istio-release.storage.googleapis.com/charts
+            repo: ghcr.io/istio/charts
             chart: istiod
             version: 1.24.1
           - name: strimzi-kafka-operator
