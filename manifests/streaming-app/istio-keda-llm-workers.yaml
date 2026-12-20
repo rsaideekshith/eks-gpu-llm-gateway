@@ -60,7 +60,7 @@ spec:
       containers:
         - name: consumer
           image: python:3.12-slim
-          command: ["sh", "-c", "pip install -q kafka-python-ng httpx && python -c 'import time; print(\"Async LLM Kafka worker active\"); time.sleep(3600)'"]
+          command: ["sh", "-c", "pip install -q kafka-python-ng && python -c 'import time; print(\"Async LLM Kafka worker active\"); time.sleep(3600)'"]
           resources:
             requests:
               cpu: "100m"
