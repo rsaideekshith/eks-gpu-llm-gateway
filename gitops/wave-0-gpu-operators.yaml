@@ -12,38 +12,45 @@ spec:
         elements:
           - name: nvidia-gpu-operator
             ns: gpu-operator
-            repo: https://helm.ngc.nvidia.com/nvidia
+            repo: https://helm.ngc.https://nvidia.com
             chart: gpu-operator
+            path: ""
             version: v24.9.1
           - name: kuberay-operator
             ns: mlops
             repo: https://ray-project.github.io/kuberay-helm/
             chart: kuberay-operator
+            path: ""
             version: 1.2.2
           - name: keda
             ns: keda
             repo: https://kedacore.github.io/charts
             chart: keda
+            path: ""
             version: 2.16.1
           - name: envoy-ai-gateway
             ns: envoy-gateway-system
             repo: docker.io/envoyproxy
             chart: gateway-helm
+            path: ""
             version: 1.2.4
           - name: istio-base
             ns: istio-system
-            repo: docker.io/istio/charts
-            chart: base
+            repo: https://github.com/istio/istio.git
+            chart: ""
+            path: manifests/charts/base
             version: 1.24.1
           - name: istiod
             ns: istio-system
-            repo: docker.io/istio/charts
-            chart: istiod
+            repo: https://github.com/istio/istio.git
+            chart: ""
+            path: manifests/charts/istio-control/istio-discovery
             version: 1.24.1
           - name: strimzi-kafka-operator
             ns: kafka
             repo: https://strimzi.io/charts/
             chart: strimzi-kafka-operator
+            path: ""
             version: 0.45.0
   template:
     metadata:
@@ -53,6 +60,7 @@ spec:
       source:
         repoURL: '{{.repo}}'
         chart: '{{.chart}}'
+        path: '{{.path}}'
         targetRevision: '{{.version}}'
       destination:
         server: https://kubernetes.default.svc
