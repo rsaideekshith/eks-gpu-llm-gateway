@@ -17,12 +17,12 @@ spec:
             version: v24.9.1
           - name: kuberay-operator
             ns: mlops
-            repo: https://github.io
+            repo: https://ray-project.github.io/kuberay-helm/
             chart: kuberay-operator
             version: 1.2.2
           - name: keda
             ns: keda
-            repo: https://github.io
+            repo: https://kedacore.github.io/charts
             chart: keda
             version: 2.16.1
           - name: envoy-ai-gateway
