@@ -47,7 +47,6 @@ metadata:
   labels:
     sidecar.istio.io/inject: "true"
 spec:
-  replicas: 0
   selector:
     matchLabels:
       app: async-llm-consumer
