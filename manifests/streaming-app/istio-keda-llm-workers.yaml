@@ -1,0 +1,90 @@
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: mlops-strict-mtls
+  namespace: mlops
+spec:
+  mtls:
+    mode: STRICT
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: async-llm-producer
+  namespace: mlops
+  labels:
+    sidecar.istio.io/inject: "true"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: async-llm-producer
+  template:
+    metadata:
+      labels:
+        app: async-llm-producer
+        sidecar.istio.io/inject: "true"
+    spec:
+      containers:
+        - name: producer
+          image: python:3.12-slim
+          command: ["sh", "-c", "pip install -q fastapi uvicorn kafka-python-ng && python -c 'from fastapi import FastAPI; import uvicorn; app=FastAPI(); app.get(\"/health\")(lambda: {\"status\":\"ok\"}); uvicorn.run(app, host=\"0.0.0.0\", port=8000)'"]
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: async-llm-consumer
+  namespace: mlops
+  labels:
+    sidecar.istio.io/inject: "true"
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: async-llm-consumer
+  template:
+    metadata:
+      labels:
+        app: async-llm-consumer
+        sidecar.istio.io/inject: "true"
+    spec:
+      containers:
+        - name: consumer
+          image: python:3.12-slim
+          command: ["sh", "-c", "pip install -q kafka-python-ng httpx && python -c 'import time; print(\"Async LLM Kafka worker active\"); time.sleep(3600)'"]
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: kafka-llm-queue-scaler
+  namespace: mlops
+spec:
+  scaleTargetRef:
+    name: async-llm-consumer
+  pollingInterval: 10
+  cooldownPeriod: 30
+  minReplicaCount: 0
+  maxReplicaCount: 5
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: llm-events-cluster-kafka-bootstrap.kafka.svc:9092
+        consumerGroup: llm-async-workers
+        topic: llm-inference-requests
+        lagThreshold: "5"
