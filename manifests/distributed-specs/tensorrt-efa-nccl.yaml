@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: tensorrt-llm-distributed-worker
+  namespace: mlops
+spec:
+  serviceName: trtllm-headless
+  replicas: 0
+  selector:
+    matchLabels:
+      app: trtllm-distributed
+  template:
+    metadata:
+      labels:
+        app: trtllm-distributed
+    spec:
+      tolerations:
+        - key: "nvidia.com/gpu"
+          operator: "Exists"
+          effect: "NoSchedule"
+      containers:
+        - name: tensorrt-llm
+          image: nvcr.io/nvidia/tritonserver:24.11-trtllm-python-py3
+          env:
+            - name: FI_PROVIDER
+              value: "efa"
+            - name: FI_EFA_USE_DEVICE_RDMA
+              value: "1"
+            - name: NCCL_PROTO
+              value: "simple"
+            - name: NCCL_DEBUG
+              value: "INFO"
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+              vpc.amazonaws.com/efa: 1

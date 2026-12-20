@@ -1,0 +1,51 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: wave-0-gpu-and-gateway-operators
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  goTemplate: true
+  generators:
+    - list:
+        elements:
+          - name: nvidia-gpu-operator
+            ns: gpu-operator
+            repo: https://helm.ngc.nvidia.com/gpu
+            chart: gpu-operator
+            version: v24.9.1
+          - name: kuberay-operator
+            ns: mlops
+            repo: https://ray-project.github.io/kuberay-helm/
+            chart: kuberay-operator
+            version: 1.2.2
+          - name: keda
+            ns: keda
+            repo: https://kedacore.github.io/charts
+            chart: keda
+            version: 2.16.1
+          - name: envoy-ai-gateway
+            ns: envoy-gateway-system
+            repo: oci://docker.io/envoyproxy
+            chart: gateway-helm
+            version: v1.2.4
+  template:
+    metadata:
+      name: "{{.name}}"
+    spec:
+      project: default
+      source:
+        repoURL: "{{.repo}}"
+        chart: "{{.chart}}"
+        targetRevision: "{{.version}}"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{.ns}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
