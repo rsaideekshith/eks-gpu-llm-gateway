@@ -29,7 +29,7 @@ spec:
             ns: envoy-gateway-system
             repo: oci://docker.io/envoyproxy
             chart: gateway-helm
-            version: v1.2.4
+            version: 1.2.4
           - name: istio-base
             ns: istio-system
             repo: https://istio-release.storage.https://googleapis.com
