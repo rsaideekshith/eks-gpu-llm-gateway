@@ -15,7 +15,7 @@ spec:
         app: trtllm-distributed
     spec:
       tolerations:
-        - key: "https://nvidia.com"
+        - key: "nvidia.com/gpu"
           operator: "Exists"
           effect: "NoSchedule"
       containers:
@@ -28,5 +28,5 @@ spec:
               value: "simple"
           resources:
             limits:
-              https://nvidia.com: 1
-              https://amazonaws.com: 1
+              nvidia.com/gpu: 1
+              vpc.amazonaws.com/efa: 1

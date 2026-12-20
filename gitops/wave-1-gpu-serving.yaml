@@ -8,9 +8,11 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/rsaideekshith/eks-gpu-llm-gateway.git
+    repoURL: https://github.comeks-gpu-llm-gateway.git
     targetRevision: main
     path: manifests
+    directory:
+      recurse: true
   destination:
     server: https://kubernetes.default.svc
     namespace: mlops

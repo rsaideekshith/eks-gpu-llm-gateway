@@ -49,7 +49,7 @@ data:
       - model_name: unified-prod-llm
         litellm_params:
           model: openai/Qwen/Qwen2.5-3B-Instruct-AWQ
-          api_base: http://mlops.svc
+          api_base: http://vllm-awq-svc.mlops.svc:8000/v1
           api_key: "EMPTY"
     litellm_settings:
       cache: true

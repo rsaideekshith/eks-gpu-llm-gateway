@@ -13,7 +13,7 @@ data:
         renameByDefault: false
         failRequestsGreaterThanOne: false
         resources:
-          - name: https://nvidia.com
+          - name: nvidia.com/gpu
             replicas: 4
 ---
 apiVersion: v1
